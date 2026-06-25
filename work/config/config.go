@@ -102,6 +102,12 @@ var (
 	configMutex sync.RWMutex
 )
 
+// IsPreserveOrderSort returns true for the preserve-order sort mode and its
+// legacy misspelled alias.
+func IsPreserveOrderSort(sortField string) bool {
+	return sortField == "preserve-order" || sortField == "preserver-order"
+}
+
 // UnmarshalJSON implements custom JSON unmarshaling for Config,
 // handling duration fields that arrive as strings from the admin API.
 func (c *Config) UnmarshalJSON(data []byte) error {
